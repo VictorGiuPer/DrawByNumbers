@@ -94,7 +94,6 @@ def start_application(image_path: str):
     # co_tool_image = co_tools.midpoint_perceptual(co_tool_image, strength=5)
     # co_tool_image = co_tools.box_color_replacement(co_tool_image)
     # pl_tools.plot_image(co_tool_image)
-    # ge_tools.save_image("C:\Victor\DrawByNumbers\DrawByNumbers\\tests\output", co_tool_image)
     co_tool_image = clustered_image
 
 
@@ -102,8 +101,6 @@ def start_application(image_path: str):
     pruned_image = facets(co_tool_image)
     pl_tools.plot_image(pruned_image)
 
-    """  pruned_image = cv2.cvtColor(cv2.imread("C:\Victor\DrawByNumbers\TestOutput\\NEW PICTURE.png"), cv2.COLOR_BGR2RGB)
-    n_colors = 20 """
 
     # Create borders and segment image
     again = True
@@ -123,9 +120,7 @@ def start_application(image_path: str):
 
 # Run app only when main.py is executed directly
 if __name__ == "__main__":
-    # Example image paths:
-    # image_path = "C:/Victor/Photo & Video/Nadine/_DSC0283.jpg"
-    # image_path = "C:\Victor\DrawByNumbers\TestImages\mickey-mouse-cinderella-castle-1024x683.jpg"
-    # image_path = "C:/Victor/Photo & Video/Nadine/20240815_172047.jpg"
-    image_path = "C:\Victor\Photo & Video\\Nadine\\20240816_214217.jpg"
-    processed_image, processed_png = start_application(image_path)  # Run the app
+    import sys
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python src/main.py path/to/image.jpg")
+    processed_image, processed_png = start_application(sys.argv[1])
